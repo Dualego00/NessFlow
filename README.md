@@ -1,7 +1,7 @@
 # NessFlow
 
-Project page for *Non-Equilibrium Steady State Flow Model* by Zhihao Qian and Huan Wang.
+*Non-Equilibrium Steady State Flow Model*
 
-Open `index.html` to preview the site. In its `Project resources` navigation, add an `href` to each of the three anchors (`arxiv`, `huggingface`, `code`) when the release URLs are ready.
+Zhihao Qian and Huan Wang · Westlake University
 
-For GitHub Pages, make the repository public, then select **Settings → Pages → Deploy from a branch → main → / (root)** and save.
+NessFlow models motion between video frames as a probability current within a stationary distribution. It learns this motion from pairs of successive frames to generate camera-controlled video.
