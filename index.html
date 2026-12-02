@@ -31,7 +31,7 @@
         <a href="media/nessflow-comparison.mp4">Download the comparison video</a>
       </video>
       <figcaption id="video-caption">
-        <strong>Camera-controlled generation</strong>
+        <strong>Action-Conditioned Video Generation</strong>
         <span>The top row pairs the reconstructed reference with NessFlow. Two baseline models follow the same camera commands below.</span>
       </figcaption>
     </figure>
@@ -39,23 +39,23 @@
     <section class="method section" aria-labelledby="method-title">
       <div>
         <h2 id="method-title">NessFlow Dynamics</h2>
-        <p>We propose the <strong>Non-Equilibrium Steady State Flow Model (NessFlow)</strong>, a novel generative paradigm motivated by non-equilibrium steady-state thermodynamics. A <em>NESS Model</em> describes dynamics whose probability measure remains invariant while probability mass moves through a nonzero flux.</p>
+        <p>We propose the <strong>Non-Equilibrium Steady State Flow Model (NessFlow)</strong>, a novel generative paradigm motivated by non-equilibrium steady-state thermodynamics.</p>
         <p>NessFlow dynamics comprises conservative, non-conservative, and stochastic components. Intuitively, the conservative and stochastic components cancel each other out to keep the distribution unchanged, while the non-conservative component drives deterministic dynamics.</p>
         <p>To enable tractable training, we introduce <strong>NessFlow Matching</strong>, an asymptotic matching criterion for learning NessFlow dynamics from discrete data trajectories.</p>
       </div>
       <figure class="flow">
         <img src="media/steady-state.webp" width="1350" height="364" alt="Six successive states connected by arrows on the same curved surface." loading="lazy">
-        <figcaption>NessFlow models probability transport within an invariant measure.</figcaption>
+        <figcaption>The key principle of NessFlow is preserving the stationary distribution with nonzero probability flow inside.</figcaption>
       </figure>
     </section>
 
     <section class="section" aria-labelledby="results-title">
       <div class="benchmark-intro">
         <h2 id="results-title">Results</h2>
-        <p>NessFlow follows camera trajectories on Sekai and SpatialVID. Generation speed is measured at 480 × 832 pixels on a single RTX 5090.</p>
+        <p>Evaluated on Sekai and SpatialVID. Generated at 832 × 480 resolution.</p>
       </div>
       <dl class="metrics">
-        <div><dt>Generated frames per second</dt><dd>7.097</dd></div>
+        <div><dt>Generated frames per second</dt><dd>7.10</dd></div>
         <div><dt>TFLOPs per frame</dt><dd>11.9</dd></div>
         <div><dt>Flow direction alignment</dt><dd>0.853</dd></div>
       </dl>
