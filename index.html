@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NessFlow learns the motion between video frames as a probability current within a stationary distribution. A research project by Zhihao Qian and Huan Wang at Westlake University.">
+  <meta name="description" content="We propose and formalize the Non-Equilibrium Steady State Flow Model (NessFlow), a novel generative model paradigm that preserves a stationary distribution while sustaining a nonzero probability flow.">
   <title>NessFlow · Non-Equilibrium Steady State Flow Model</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -38,19 +38,20 @@
 
     <section class="method section" aria-labelledby="method-title">
       <div>
-        <h2 id="method-title">How NessFlow works</h2>
-        <p>As a camera moves through a room, the view changes. Each frame still belongs to the same scene distribution. NessFlow models this motion as a probability current that carries samples through a stationary distribution.</p>
-        <p><strong>NessFlow Matching</strong> learns from successive video frames. One network uses the camera action to predict how the current frame will change. A second corrects the residual in latent space. The two alternate as the video unfolds.</p>
+        <h2 id="method-title">NessFlow Dynamics</h2>
+        <p>We propose the <strong>Non-Equilibrium Steady State Flow Model (NessFlow)</strong>, a novel generative paradigm motivated by non-equilibrium steady-state thermodynamics. A <em>NESS Model</em> describes dynamics whose probability measure remains invariant while probability mass moves through a nonzero flux.</p>
+        <p>NessFlow dynamics comprises conservative, non-conservative, and stochastic components. Intuitively, the conservative and stochastic components cancel each other out to keep the distribution unchanged, while the non-conservative component drives deterministic dynamics.</p>
+        <p>To enable tractable training, we introduce <strong>NessFlow Matching</strong>, an asymptotic matching criterion for learning NessFlow dynamics from discrete data trajectories.</p>
       </div>
       <figure class="flow">
         <img src="media/steady-state.webp" width="1350" height="364" alt="Six successive states connected by arrows on the same curved surface." loading="lazy">
-        <figcaption>A trajectory within a stationary distribution</figcaption>
+        <figcaption>NessFlow models probability transport within an invariant measure.</figcaption>
       </figure>
     </section>
 
     <section class="section" aria-labelledby="results-title">
       <div class="benchmark-intro">
-        <h2 id="results-title">Results on Ness-Bench</h2>
+        <h2 id="results-title">Results</h2>
         <p>NessFlow follows camera trajectories on Sekai and SpatialVID. Generation speed is measured at 480 × 832 pixels on a single RTX 5090.</p>
       </div>
       <dl class="metrics">
@@ -58,11 +59,19 @@
         <div><dt>TFLOPs per frame</dt><dd>11.9</dd></div>
         <div><dt>Flow direction alignment</dt><dd>0.853</dd></div>
       </dl>
-    </section>
-
-    <section class="section" aria-labelledby="limits-title">
-      <h2 id="limits-title">Limitations</h2>
-      <p>When camera motion reveals a previously hidden part of a scene, NessFlow can struggle to generate the objects there. Edges in these newly visible regions can appear blurred.</p>
+      <figure class="teaser">
+        <a class="teaser-art" href="media/teaser.pdf" aria-label="View the full-resolution teaser figure (PDF)">
+          <img src="media/teaser.webp" width="2880" height="1002" loading="lazy" alt="The left panel illustrates NessFlow and diffusion-based autoregressive trajectories. The right panel compares C-FID, LPIPS and generation time for NessFlow, WorldPlay, Yume1.5 and Astra.">
+        </a>
+        <figcaption>
+          <dl>
+            <dt>Left</dt>
+            <dd>We propose the <strong>Non-Equilibrium Steady State Flow Model (NessFlow)</strong>, a novel generative paradigm grounded in non-equilibrium steady-state thermodynamics. The key principle of NessFlow is preserving the stationary distribution with nonzero probability flow inside.</dd>
+            <dt>Right</dt>
+            <dd>Efficiency and distributional similarity comparison with various generative world models based on <em>Diffusion × Autoregressive</em>. We evaluate the first generated frames across 11K diverse videos, ranking samples by the pixel distance from the initial frame to the ground-truth target frame within a 1K sliding window. Results show that our method surpasses the SOTA methods [<a href="https://arxiv.org/abs/2512.22096" aria-label="Reference 31, Yume1.5">31</a>, <a href="https://arxiv.org/abs/2512.14614" aria-label="Reference 39, WorldPlay">39</a>, <a href="https://arxiv.org/abs/2512.08931" aria-label="Reference 59, Astra">59</a>], achieving ∼ 1.5× speedup over the distillation baseline WorldPlay, and &gt; 10× speedup over the standard baseline Astra.</dd>
+          </dl>
+        </figcaption>
+      </figure>
     </section>
   </main>
 </body>

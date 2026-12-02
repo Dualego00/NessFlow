@@ -7,10 +7,10 @@
   --serif: "STIX Two Text", Georgia, "Times New Roman", serif;
   font-family: Inter, Roboto, system-ui, sans-serif;
   color: var(--ink);
-  background: #fff;
 }
 
 * { box-sizing: border-box; }
+html, body, main { background-color: #ffffff; }
 body, figure, h1, h2, p, dl, dd { margin: 0; }
 body { line-height: 1.55; }
 a { color: var(--teal); }
@@ -41,7 +41,7 @@ h1 i { color: var(--teal); }
 }
 .resources a[href]:hover { background: #0e665c; }
 
-.demo video { display: block; width: 100%; height: auto; border-radius: .6rem; background: #152222; }
+.demo video { display: block; width: 100%; height: auto; border-radius: .6rem; background: #ffffff; }
 .demo figcaption { display: flex; align-items: baseline; gap: 1.2rem; margin-top: .9rem; line-height: 1.5; }
 .demo figcaption strong { flex: none; color: var(--ink); }
 .demo figcaption span, .section p, .flow figcaption, .metrics dt { color: var(--muted); }
@@ -52,7 +52,7 @@ h2 { margin-bottom: .85rem; font-size: clamp(1.95rem, 3.3vw, 2.7rem); line-heigh
 .section p + p { margin-top: .75rem; }
 .section strong { color: var(--ink); }
 .method { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-.flow img { display: block; width: 100%; height: auto; }
+.flow img, .teaser img { display: block; width: 100%; height: auto; }
 .flow figcaption { margin-top: .9rem; text-align: center; font-size: .95rem; }
 .section:last-child { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
 .benchmark-intro p { max-width: 64ch; }
@@ -61,6 +61,11 @@ h2 { margin-bottom: .85rem; font-size: clamp(1.95rem, 3.3vw, 2.7rem); line-heigh
 .metrics div:first-child { padding-left: 0; }
 .metrics div + div { border-left: 1px solid var(--rule); }
 .metrics dd { font-size: clamp(2.7rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -.045em; color: var(--teal); font-variant-numeric: lining-nums tabular-nums; }
+.teaser { margin-top: clamp(2.25rem, 5vw, 4rem); }
+.teaser-art { display: block; cursor: zoom-in; }
+.teaser dl { display: grid; grid-template-columns: max-content 1fr; gap: .65rem 1rem; margin-top: 1.2rem; line-height: 1.65; }
+.teaser dt { font-weight: 600; }
+.teaser dd { color: var(--muted); }
 
 @media (max-width: 44rem) {
   main { width: calc(100% - 2.25rem); }
