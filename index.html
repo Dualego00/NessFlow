@@ -35,28 +35,8 @@
       </figcaption>
     </figure>
 
-    <section class="method section" aria-labelledby="method-title">
-      <div>
-        <h2 id="method-title">NessFlow Dynamics</h2>
-        <p><strong>Non-Equilibrium Steady State Flow Model (NessFlow)</strong> dynamics comprises conservative, non-conservative, and stochastic components. Intuitively, the conservative and stochastic components cancel each other out to keep the distribution unchanged, while the non-conservative component drives deterministic dynamics.</p>
-        <p>To enable tractable training, we introduce <strong>NessFlow Matching</strong>, an asymptotic matching criterion for learning NessFlow dynamics from discrete data trajectories.</p>
-      </div>
-      <figure class="flow">
-        <img src="media/steady-state.webp" width="1350" height="364" alt="Six successive states connected by arrows on the same curved surface." loading="lazy">
-        <figcaption>The key principle of NessFlow is preserving the stationary distribution with nonzero probability flow inside.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section" aria-labelledby="results-title">
-      <div class="benchmark-intro">
-        <h2 id="results-title">Results</h2>
-        <p>Evaluated on Sekai and SpatialVID. Generated at 832 × 480 resolution.</p>
-      </div>
-      <dl class="metrics">
-        <div><dt>Generated frames per second</dt><dd>7.10</dd></div>
-        <div><dt>TFLOPs per frame</dt><dd>11.9</dd></div>
-        <div><dt>Flow direction alignment</dt><dd>0.853</dd></div>
-      </dl>
+    <section class="section" aria-labelledby="method-title">
+      <h2 id="method-title">NessFlow Dynamics</h2>
       <figure class="teaser">
         <a class="teaser-art" href="media/teaser.pdf" aria-label="View the full-resolution teaser figure (PDF)">
           <img src="media/teaser.webp" width="2880" height="1002" loading="lazy" alt="The left panel illustrates NessFlow and diffusion-based autoregressive trajectories. The right panel compares C-FID, LPIPS and generation time for NessFlow, WorldPlay, Yume1.5 and Astra.">
@@ -70,6 +50,29 @@
           </dl>
         </figcaption>
       </figure>
+    </section>
+
+    <section class="section" aria-labelledby="results-title">
+      <div class="benchmark-intro">
+        <h2 id="results-title">Results</h2>
+        <p>Evaluated on Sekai and SpatialVID. Generated at 832 × 480 resolution.</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>Generated frames per second</dt><dd>7.10</dd></div>
+        <div><dt>TFLOPs per frame</dt><dd>11.9</dd></div>
+        <div><dt>Flow direction alignment</dt><dd>0.853</dd></div>
+        <div><dt>PSNR (dB)</dt><dd>17.557</dd></div>
+      </dl>
+      <div class="result-charts">
+        <img src="media/results-genfps.webp" width="1500" height="1000" loading="lazy"
+             alt="Generated frames per second (higher is better). Astra 0.438, Yume1.5 3.440, VerseCrafter 0.063, Infinite-World 0.335, WorldPlay-8B 0.106, WorldCompass 0.130, PPMem 0.196, NessFlow 7.10.">
+        <img src="media/results-tflops.webp" width="1500" height="1000" loading="lazy"
+             alt="TFLOPs per frame (lower is better). Astra 292.3, Yume1.5 18.7, VerseCrafter 2746.9, Infinite-World 453.8, WorldPlay-8B 1463.7, WorldCompass 1189.1, PPMem 777.4, NessFlow 11.9.">
+        <img src="media/results-fda.webp" width="1500" height="1000" loading="lazy"
+             alt="Flow direction alignment (higher is better). Astra 0.394, Yume1.5 0.546, VerseCrafter 0.704, Infinite-World 0.500, WorldPlay-8B 0.372, WorldCompass 0.328, PPMem 0.705, NessFlow 0.853.">
+        <img src="media/results-psnr.webp" width="1500" height="1000" loading="lazy"
+             alt="PSNR in decibels (higher is better). Astra 13.930, Yume1.5 13.713, VerseCrafter 15.026, Infinite-World 14.442, WorldPlay-8B 14.756, WorldCompass 14.380, PPMem 15.235, NessFlow 17.557.">
+      </div>
     </section>
   </main>
 </body>
