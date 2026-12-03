@@ -48,7 +48,7 @@ h2 { margin-bottom: .85rem; font-size: clamp(1.95rem, 3.3vw, 2.7rem); line-heigh
 .section p { line-height: 1.7; max-width: 59ch; }
 .teaser img, .result-charts img { display: block; width: 100%; height: auto; }
 .section:last-child { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
-.benchmark-intro p { max-width: 64ch; }
+.benchmark-intro p { max-width: none; }
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1.8rem; }
 .metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: start; gap: .25rem; padding-inline: clamp(1rem, 3vw, 2.5rem); }
 .metrics div:first-child { padding-left: 0; }
